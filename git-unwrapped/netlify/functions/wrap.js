@@ -5,6 +5,7 @@ import { getDatabase } from "@netlify/database";
 import { fetchGitHubYear, GitHubError } from "../../lib/github.js";
 import { computeStats, fallbackCopy } from "../../lib/stats.js";
 import { generateCopy } from "../../lib/ai.js";
+import { sampleGitHubYear } from "../../lib/sample.js";
 
 const YEAR = Number(process.env.WRAP_YEAR || new Date().getUTCFullYear());
 const FRESH_HOURS = 12;                                          // re-fetch GitHub after this
@@ -29,6 +30,13 @@ export default async (req) => {
   const url = new URL(req.url);
   const login = (url.searchParams.get("u") || "").trim().replace(/^@/, "").toLowerCase();
   if (!LOGIN_RE.test(login)) return json({ error: "That doesn't look like a GitHub username." }, 400);
+
+  // No GITHUB_TOKEN yet: return a clearly labelled SAMPLE wrap. It is not saved,
+  // so it never reaches the cache or the leaderboard. Real data takes over once the token is set.
+  if (!process.env.GITHUB_TOKEN) {
+    const stats = computeStats(sampleGitHubYear(login, YEAR), YEAR);
+    return json({ stats, copy: fallbackCopy(stats), views: 1, cached: false, sample: true });
+  }
 
   const db = getDatabase();
 

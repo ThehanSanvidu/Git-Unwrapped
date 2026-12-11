@@ -1,0 +1,4 @@
+# The app lives in the git-unwrapped/ subfolder. Point Netlify at it so the
+# build uses git-unwrapped/netlify.toml (publish = "public", functions, redirects).
+[build]
+  base = "git-unwrapped"

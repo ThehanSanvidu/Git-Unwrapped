@@ -69,7 +69,7 @@ async function unwrap(raw) {
 }
 
 /* ---------------- STORY SLIDES ---------------- */
-function buildSlides({ stats: s, copy: c, views }) {
+function buildSlides({ stats: s, copy: c, views, sample }) {
   const maxM = Math.max(1, ...s.byMonth);
   const maxIdx = s.byMonth.indexOf(Math.max(...s.byMonth));
   const best = s.bestDay.date ? new Date(s.bestDay.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" }) : null;
@@ -83,7 +83,7 @@ function buildSlides({ stats: s, copy: c, views }) {
       <img class="avatar rise" src="${esc(s.avatarUrl)}" alt="" />
       <p class="kicker rise d1">@${esc(s.login)}</p>
       <h3 class="rise d2">Your ${s.year} in code is ready to unwrap.</h3>
-      <p class="rise d3">Tap to continue →</p>` },
+      <p class="rise d3">${sample ? "Sample data: real GitHub stats appear once the site has a GitHub token." : "Tap to continue →"}</p>` },
     { cls: "s-total", dur: 6500, html: `
       <p class="kicker rise">This year you made</p>
       <div class="big rise d1" data-count="${s.total}">0</div>
@@ -141,7 +141,7 @@ function buildSlides({ stats: s, copy: c, views }) {
         <a id="tweet" target="_blank" rel="noopener">Post on X</a>
         <button id="again" style="grid-column:span 2">Unwrap someone else</button>
       </div>
-      <p class="views">viewed ${fmt(views)} time${views === 1 ? "" : "s"} ${c.source === "ai" ? "· copy by AI" : ""}</p>` },
+      <p class="views">${sample ? "SAMPLE DATA · not this user's real GitHub activity" : `viewed ${fmt(views)} time${views === 1 ? "" : "s"} ${c.source === "ai" ? "· copy by AI" : ""}`}</p>` },
   ];
 }
 

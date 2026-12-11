@@ -112,5 +112,5 @@ The frontend is plain HTML/CSS/JS in `public/`, with no build step. Share links 
 ## Troubleshooting
 - **A deploy complains about `rateLimit`:** delete the `rateLimit` line in `netlify/functions/wrap.js`, then set a rate-limit rule in the UI instead.
 - **No "copy by AI" on the summary slide:** the AI call failed or the daily budget was reached, so template copy was used. Check the function logs and confirm at least one production deploy exists.
-- **"Server is missing GITHUB_TOKEN":** run `netlify env:set GITHUB_TOKEN ...` and redeploy.
+- **Wraps say "SAMPLE DATA":** `GITHUB_TOKEN` is not set, so the app shows made-up sample stats (never saved or put on the leaderboard). Set it with `netlify env:set GITHUB_TOKEN ...` and redeploy to get real data.
 - **To hide someone from the leaderboard:** in the Database page or `netlify database connect`, run `UPDATE wraps SET hidden = true WHERE login = 'name';`

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Git Unwrapped 2026</title>
+  <meta name="description" content="Your GitHub year, wrapped. Busiest month, longest streak, developer personality, and an AI roast (or toast)." />
+  <meta property="og:title" content="Git Unwrapped 2026" />
+  <meta property="og:description" content="Paste a GitHub username. Get your coding year, wrapped." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0b0614" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- HOME -->
+  <main id="home" class="home">
+    <section class="hero">
+      <p class="eyebrow mono">// your year in commits</p>
+      <h1>Git<br /><span class="wrap-word">Unwrapped</span></h1>
+      <p class="sub">Paste a GitHub username. Get your 2026 in code: busiest month, longest streak, developer personality, and an AI that will roast you (or toast you).</p>
+      <form id="form" class="search" autocomplete="off">
+        <span class="at mono">@</span>
+        <input id="login" name="login" placeholder="github-username" aria-label="GitHub username" spellcheck="false" autocapitalize="off" required />
+        <button type="submit">Unwrap 🎁</button>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div class="try">
+        <span>Try:</span>
+        <button class="chip" data-u="torvalds">torvalds</button>
+        <button class="chip" data-u="sindresorhus">sindresorhus</button>
+        <button class="chip" data-u="gaearon">gaearon</button>
+        <button class="chip" data-u="ascorbic">ascorbic</button>
+      </div>
+    </section>
+
+    <section class="community" id="community" hidden>
+      <div class="totals" id="totals"></div>
+      <div class="boards">
+        <div class="board">
+          <h2>Most contributions</h2>
+          <ol id="topList" class="rank"></ol>
+        </div>
+        <div class="board">
+          <h2>Longest streaks</h2>
+          <ol id="streakList" class="rank"></ol>
+          <h2 class="mt">Personalities so far</h2>
+          <div id="persList" class="pers"></div>
+        </div>
+      </div>
+      <h2>Freshly unwrapped</h2>
+      <div id="recent" class="recent"></div>
+    </section>
+
+    <footer class="foot mono">
+      Built on Netlify · AI Gateway + Netlify Database · <a href="https://www.netlify.com/unwrapped/" target="_blank" rel="noopener">#NetlifyUnwrapped</a>
+    </footer>
+  </main>
+
+  <!-- LOADING -->
+  <div id="loading" class="loading" hidden>
+    <div class="gift" aria-hidden="true"><div class="lid"></div><div class="box"></div></div>
+    <p id="loadingMsg" class="mono">Counting your commits…</p>
+  </div>
+
+  <!-- STORY -->
+  <div id="story" class="story" hidden>
+    <div class="bars" id="bars"></div>
+    <button class="close" id="close" aria-label="Close">✕</button>
+    <div class="slides" id="slides" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

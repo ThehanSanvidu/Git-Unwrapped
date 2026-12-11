@@ -1,0 +1,14 @@
+{
+  "name": "git-unwrapped",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node test/stats.test.js"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "openai": "^7.72.0"
+  }
+}

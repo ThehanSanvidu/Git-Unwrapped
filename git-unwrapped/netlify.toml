@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Pretty share links: /u/octocat opens that person's wrap
+[[redirects]]
+  from = "/u/*"
+  to = "/index.html"
+  status = 200
